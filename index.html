@@ -13,7 +13,8 @@
 		h2 {margin: 0 0 12px; font-size: 17px;}
 		button, input {font: inherit;}
 		button {padding: 6px 12px; border: 2px solid #803300; border-radius: 8px; background: white; color: #803300; cursor: pointer;}
-		button.main {width: 100%; background: #803300; color: white;}
+		.wide {width: 100%;}
+		button.main {background: #803300; color: white;}
 		#sidebar {flex: none; width: 260px; padding: 60px 16px 16px; overflow-y: auto; background: #f7fbd9; border-right: 2px solid #803300;}
 		#sidebar section + section {margin-top: 20px; padding-top: 20px; border-top: 1px solid #c9b79c;}
 		#sidebar label {display: block; margin-bottom: 12px;}
@@ -55,7 +56,7 @@
 				<label>Sobrenome (opcional)
 					<input type="text" id="surname" maxlength="40" placeholder="Sorteado">
 				</label>
-				<button type="submit" class="main">Gerar árvore</button>
+				<button type="submit" class="main wide">Gerar árvore</button>
 			</form>
 			<p id="message" role="status"></p>
 		</section>
@@ -64,6 +65,7 @@
 			<label>Abrir arquivo JSON
 				<input type="file" id="file" accept=".json,application/json">
 			</label>
+			<button type="button" id="example" class="wide">Voltar ao exemplo</button>
 		</section>
 		<section>
 			<h2>Visualização</h2>
@@ -71,13 +73,14 @@
 				<button type="button" id="zoom-in" aria-label="Aproximar">+</button>
 				<button type="button" id="zoom-out" aria-label="Afastar">−</button>
 			</div>
-			<button type="button" id="fit" style="width: 100%; margin-top: 8px">Ver tudo</button>
+			<button type="button" id="fit" class="wide" style="margin-top: 8px">Ver tudo</button>
 		</section>
 	</aside>
 	<div id="board"></div>
 	<script src="js/family-data.js"></script>
 	<script src="js/tree-structure.js"></script>
 	<script src="js/random-family.js"></script>
+	<script src="js/storage.js"></script>
 	<script src="js/svg.js"></script>
 	<script src="js/menu.js"></script>
 </body>

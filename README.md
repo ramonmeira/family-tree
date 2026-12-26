@@ -27,4 +27,9 @@ No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
 
 Só `name` é obrigatório. O arquivo é lido no próprio navegador e não é enviado a lugar nenhum.
 
-Para mudar a família que aparece ao abrir a página, edite `js/family-data.js`.
+## Salvamento automático
+
+A última árvore gerada ou aberta fica salva neste navegador e volta quando a página é aberta de novo.
+Ela se perde se os dados do navegador forem limpos, então guarde o seu arquivo JSON.
+
+"Voltar ao exemplo" apaga a árvore salva e mostra a família de `js/family-data.js`.

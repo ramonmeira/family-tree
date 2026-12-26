@@ -148,5 +148,3 @@ tree.node.addEventListener('wheel', event => {
 	event.preventDefault();
 	if (event.deltaY !== 0) zoom(event.deltaY < 0 ? 1.15 : 1/1.15, treePoint(event));
 }, {passive: false});
-
-drawTree(parseFamily(FAMILY));
