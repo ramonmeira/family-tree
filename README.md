@@ -10,6 +10,15 @@ Arraste para mover, use a roda do mouse ou os botões para o zoom.
 No menu lateral, escolha o número de gerações, o mínimo e o máximo de filhos e, se quiser, o sobrenome.
 Cada clique em "Gerar árvore" sorteia uma família nova, com até 500 pessoas.
 
+## Hereditariedade
+
+Marque "Árvore genealógica com destaque para o filho homem mais velho" para ver a linha de herança de cada família.
+O herdeiro aparece em dourado, com ★, exatamente acima do pai ou da mãe, e os irmãos se dividem entre os dois lados.
+
+- Sem filhos homens, a filha mais velha ocupa o lugar.
+- O mais velho é definido pelo ano de nascimento. Se faltar o ano de algum candidato, vale a ordem da lista.
+- Quem não tem o campo `sex` não entra na escolha.
+
 ## Sua família
 
 No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
@@ -18,14 +27,16 @@ No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
 {
 	"name": "Antônio",
 	"surname": "Silva",
+	"sex": "M",
+	"birth": 1922,
 	"children": [
-		{"name": "Maria", "surname": "Silva"},
-		{"name": "José", "surname": "Silva", "children": []}
+		{"name": "Maria", "surname": "Silva", "sex": "F", "birth": 1948},
+		{"name": "José", "surname": "Silva", "sex": "M", "birth": 1953, "children": []}
 	]
 }
 ```
 
-Só `name` é obrigatório. O arquivo é lido no próprio navegador e não é enviado a lugar nenhum.
+Só `name` é obrigatório. `sex` pode ser `"M"` ou `"F"`, e `birth` é o ano de nascimento. O arquivo é lido no próprio navegador e não é enviado a lugar nenhum.
 
 ## Salvamento automático
 

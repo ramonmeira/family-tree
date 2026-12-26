@@ -21,10 +21,15 @@
 		#sidebar input {display: block; width: 100%; margin-top: 4px; padding: 5px;}
 		.row {display: flex; gap: 8px;}
 		.row > * {flex: 1; min-width: 0;}
+		#sidebar .check {display: flex; gap: 8px; align-items: flex-start; margin: 0;}
+		#sidebar .check input {flex: none; width: 18px; height: 18px; margin: 1px 0 0;}
+		.note {margin: 10px 0 0; font-size: 13px;}
+		.heir {padding: 0 4px; border: 2px solid #803300; border-radius: 5px; background: #ffc400;}
 		#menu {position: absolute; top: 12px; left: 16px; z-index: 1;}
 		#message {margin: 12px 0 0; overflow-wrap: anywhere;}
 		#message:empty {display: none;}
-		#message.error {color: #a00000;}
+		#heirs-warning:empty {display: none;}
+		#heirs-warning, #message.error {color: #a00000;}
 		#board {flex: 1; min-width: 0; min-height: 0;}
 		#board > svg {display: block; width: 100%; height: 100%;}
 		#tree {cursor: grab; touch-action: none;}
@@ -59,6 +64,15 @@
 				<button type="submit" class="main wide">Gerar árvore</button>
 			</form>
 			<p id="message" role="status"></p>
+		</section>
+		<section>
+			<h2>Hereditariedade</h2>
+			<label class="check">
+				<input type="checkbox" id="heirs" autocomplete="off">
+				<span>Árvore genealógica com destaque para o filho homem mais velho</span>
+			</label>
+			<p id="heirs-legend" class="note" hidden><span class="heir">★</span> Filho homem mais velho de cada família ou, sem filhos homens, a filha mais velha.</p>
+			<p id="heirs-warning" class="note" role="status"></p>
 		</section>
 		<section>
 			<h2>Sua família</h2>

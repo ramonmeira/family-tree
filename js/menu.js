@@ -1,14 +1,31 @@
 //Side menu: random trees, files, saving, zoom, and showing or hiding the menu itself
 const field = id => document.getElementById(id);
+let currentFamily;
 
 function showMessage(text, isError = false){
 	field('message').textContent = text;
 	field('message').classList.toggle('error', isError);
 }
 
+function countWithoutSex(person){
+	return person.children.reduce((total, child) => total+(child.sex === null ? 1 : 0)+countWithoutSex(child), 0);
+}
+
+//Draw a family with the options of the menu
+function showFamily(family){
+	currentFamily = family;
+	let heirs = field('heirs').checked;
+	drawTree(family, heirs);
+
+	let unknown = heirs ? countWithoutSex(family) : 0;
+	field('heirs-legend').hidden = !heirs;
+	field('heirs-warning').textContent = unknown === 0 ? ''
+		: `Sem o campo "sex" no arquivo: ${unknown} ${unknown === 1 ? 'pessoa, que não entra' : 'pessoas, que não entram'} na escolha.`;
+}
+
 //Show a family and keep it for the next visit
 function openFamily(family, text = ''){
-	drawTree(family);
+	showFamily(family);
 	let saved = saveFamily(family);
 	showMessage(saved ? text : `${text} Não foi possível salvar: esta árvore some ao fechar a página.`.trim(), !saved);
 }
@@ -50,18 +67,25 @@ field('file').addEventListener('change', async event => {
 field('example').addEventListener('click', () => {
 	if (!confirm('Voltar ao exemplo? A árvore salva neste navegador será apagada.')) return;
 	forgetFamily();
-	drawTree(parseFamily(FAMILY));
+	showFamily(parseFamily(FAMILY));
 	showMessage('');
+});
+
+field('heirs').addEventListener('change', () => {
+	saveHeirsOption(field('heirs').checked);
+	showFamily(currentFamily);
 });
 
 field('zoom-in').addEventListener('click', () => zoom(1.3));
 field('zoom-out').addEventListener('click', () => zoom(1/1.3));
 field('fit').addEventListener('click', () => setView(fitted));
 
+field('heirs').checked = loadHeirsOption();
+
 //Start with the saved family, or with the example on the first visit
 try {
-	drawTree(loadFamily() ?? parseFamily(FAMILY));
+	showFamily(loadFamily() ?? parseFamily(FAMILY));
 } catch (error) {
-	drawTree(parseFamily(FAMILY));
+	showFamily(parseFamily(FAMILY));
 	showMessage(`Não foi possível recuperar a árvore salva: ${error.message}`, true);
 }

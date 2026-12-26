@@ -1,7 +1,7 @@
 //Drawing of the board and of the tree, zoom and drag.
 const BOARD = {width: 1020, height: 650, margin: 25};
-const BOX = {width: 90, height: 34};
-const CELL = {width: 105, height: 85};
+const BOX = {width: 90, height: 44};
+const CELL = {width: 105, height: 95};
 const PADDING = 30;
 const MIN_VIEW = {width: 600, height: 370}; //Keeps small families from being magnified too much
 const MAX_ZOOM_IN = 200; //Smallest visible width
@@ -36,20 +36,33 @@ function drawBoard(canvas){
 	}
 }
 
-function drawTree(family){
-	let {nodes, columns, generations} = layoutTree(family);
+//With heirs, the heir of each family is centered and highlighted
+function drawTree(family, heirs = false){
+	let {nodes, columns, generations} = layoutTree(family, heirs);
 	content.clear();
 	let branches = content.group();
 	let boxes = content.group();
 
 	for (let node of nodes) {
-		node.children.forEach(child => drawBranch(branches, node, child));
+		//The branch of the heir comes last, to stay over the others
+		node.children.toSorted((a, b) => a.heir-b.heir)
+			.forEach(child => drawBranch(branches, node, child));
 		drawBox(boxes, node);
 	}
 
-	let width = (columns-1)*CELL.width + BOX.width + 2*PADDING;
+	//The line of heirs stays in the middle of the frame, even when one side is wider
+	let first = 0;
+	let last = columns-1;
+	if (heirs) {
+		let trunk = nodes[0].x;
+		let side = Math.max(trunk, last-trunk);
+		first = trunk-side;
+		last = trunk+side;
+	}
+
+	let width = (last-first)*CELL.width + BOX.width + 2*PADDING;
 	let height = (generations-1)*CELL.height + BOX.height + 2*PADDING;
-	let left = -BOX.width/2 - PADDING;
+	let left = first*CELL.width - BOX.width/2 - PADDING;
 	let top = BOX.height/2 + PADDING - height;
 	let w = Math.max(width, MIN_VIEW.width);
 	let h = Math.max(height, MIN_VIEW.height);
@@ -65,12 +78,16 @@ function center(node){
 function drawBox(parent, node){
 	let {x, y} = center(node);
 	let group = parent.group();
-	group.element('title').words(`${node.name} ${node.surname}`.trim());
+	group.element('title').words(`${node.name} ${node.surname}`.trim()
+		+ (node.birth === null ? '' : `, ${node.birth}`)
+		+ (node.heir ? ' (linha de herança)' : ''));
 	group.rect(BOX.width, BOX.height).radius(10)
-		.fill('#00ff00').stroke({width: 2, color: '#008000'})
+		.fill(node.heir ? '#ffc400' : '#00ff00')
+		.stroke(node.heir ? {width: 3, color: '#803300'} : {width: 2, color: '#008000'})
 		.center(x, y);
 
-	let lines = [node.name, node.surname].filter(text => text !== '');
+	let lastLine = `${node.heir ? '★ ' : ''}${node.birth ?? ''}`.trim();
+	let lines = [node.name, node.surname, lastLine].filter(text => text !== '');
 	lines.forEach((text, i) => {
 		group.plain(shorten(text)).fill('black').attr({
 			x: x,
@@ -94,7 +111,7 @@ function drawBranch(parent, from, to){
 	let start = a.y-BOX.height/2;
 	parent.path(`M${a.x},${start} C${a.x},${start-30} ${b.x},${b.y+BOX.height/2+30} ${b.x},${b.y}`)
 		.fill('none')
-		.stroke({width: Math.max(4, 24-from.y*3), color: '#803300', linecap: 'round', linejoin: 'round'});
+		.stroke({width: Math.max(4, 24-from.y*3), color: to.heir ? '#4d1f00' : '#803300', linecap: 'round', linejoin: 'round'});
 }
 
 function setView(next){

@@ -1,16 +1,25 @@
 //Random families, in the same format as the JSON files. Nothing here touches the page.
 const MAX_PEOPLE = 500;
+const PARENT_AGE = {min: 20, max: 40}; //Age of the parents when a child is born
 
+const FEMALE_NAMES = [
+	'Alice', 'Ana', 'Beatriz', 'Camila', 'Carla', 'Clara', 'Elisa', 'Fernanda', 'Helena', 'Isabel',
+	'Júlia', 'Laura', 'Luiza', 'Maria', 'Paula', 'Renata', 'Rita', 'Rosa', 'Sofia', 'Teresa'
+];
+const MALE_NAMES = [
+	'André', 'Antônio', 'Bruno', 'Caio', 'Carlos', 'Daniel', 'Diego', 'Eduardo', 'Gabriel', 'Hugo',
+	'João', 'José', 'Lucas', 'Marcos', 'Mateus', 'Miguel', 'Pedro', 'Rafael', 'Tiago', 'Vitor'
+];
 const NAMES = [
-	'Alice', 'Ana', 'André', 'Antônio', 'Beatriz', 'Bruno', 'Caio', 'Camila', 'Carla', 'Carlos',
-	'Clara', 'Daniel', 'Diego', 'Eduardo', 'Elisa', 'Fernanda', 'Gabriel', 'Helena', 'Hugo', 'Isabel',
-	'João', 'José', 'Júlia', 'Laura', 'Lucas', 'Luiza', 'Marcos', 'Maria', 'Mateus', 'Miguel',
-	'Paula', 'Pedro', 'Rafael', 'Renata', 'Rita', 'Rosa', 'Sofia', 'Teresa', 'Tiago', 'Vitor'
+	...FEMALE_NAMES.map(name => ({name, sex: 'F'})),
+	...MALE_NAMES.map(name => ({name, sex: 'M'}))
 ];
 const SURNAMES = [
 	'Alves', 'Araújo', 'Barros', 'Castro', 'Costa', 'Dias', 'Gomes', 'Lima', 'Lopes', 'Melo',
 	'Moura', 'Nunes', 'Pinto', 'Ramos', 'Reis', 'Rocha', 'Santos', 'Silva', 'Souza', 'Vieira'
 ];
+
+const BIRTH_AGES = Array.from({length: PARENT_AGE.max-PARENT_AGE.min+1}, (_, i) => PARENT_AGE.min+i);
 
 //Integer between min and max, both included
 function randomInt(min, max){
@@ -31,7 +40,9 @@ function shuffle(list){
 function randomFamily({generations, minChildren, maxChildren, surname = ''}){
 	let familyName = surname || shuffle(SURNAMES)[0];
 	let partnerNames = SURNAMES.filter(name => name !== familyName);
-	let family = {name: shuffle(NAMES)[0], surname: familyName, children: []};
+	//Early enough for the last generation not to be born in the future
+	let birth = new Date().getFullYear() - (generations-1)*PARENT_AGE.max - randomInt(0, 20);
+	let family = {...shuffle(NAMES)[0], surname: familyName, birth, children: []};
 	let current = [family];
 	let people = 1;
 	let limited = false;
@@ -52,9 +63,11 @@ function randomFamily({generations, minChildren, maxChildren, surname = ''}){
 			available -= count;
 			people += count;
 			let partner = shuffle(partnerNames)[0];
-			//Brothers and sisters never share a name
+			//Brothers and sisters never share a name or a year, and the oldest comes first
+			let births = shuffle(BIRTH_AGES).slice(0, count).sort((a, b) => a-b)
+				.map(age => current[i].birth+age);
 			current[i].children = shuffle(NAMES).slice(0, count)
-				.map(name => ({name, surname: `${partner} ${familyName}`, children: []}));
+				.map((person, k) => ({...person, surname: `${partner} ${familyName}`, birth: births[k], children: []}));
 		}
 		current = current.flatMap(person => person.children);
 	}
