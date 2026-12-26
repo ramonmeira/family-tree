@@ -21,6 +21,12 @@ const SURNAMES = [
 
 const BIRTH_AGES = Array.from({length: PARENT_AGE.max-PARENT_AGE.min+1}, (_, i) => PARENT_AGE.min+i);
 
+//The older, the less likely to be alive. Nobody lives to 100.
+function randomAlive(birth){
+	let age = new Date().getFullYear()-birth;
+	return Math.random() >= (age/100)**3;
+}
+
 //Integer between min and max, both included
 function randomInt(min, max){
 	return min + Math.floor(Math.random()*(max-min+1));
@@ -42,7 +48,7 @@ function randomFamily({generations, minChildren, maxChildren, surname = ''}){
 	let partnerNames = SURNAMES.filter(name => name !== familyName);
 	//Early enough for the last generation not to be born in the future
 	let birth = new Date().getFullYear() - (generations-1)*PARENT_AGE.max - randomInt(0, 20);
-	let family = {...shuffle(NAMES)[0], surname: familyName, birth, children: []};
+	let family = {...shuffle(NAMES)[0], surname: familyName, birth, alive: randomAlive(birth), children: []};
 	let current = [family];
 	let people = 1;
 	let limited = false;
@@ -67,7 +73,7 @@ function randomFamily({generations, minChildren, maxChildren, surname = ''}){
 			let births = shuffle(BIRTH_AGES).slice(0, count).sort((a, b) => a-b)
 				.map(age => current[i].birth+age);
 			current[i].children = shuffle(NAMES).slice(0, count)
-				.map((person, k) => ({...person, surname: `${partner} ${familyName}`, birth: births[k], children: []}));
+				.map((person, k) => ({...person, surname: `${partner} ${familyName}`, birth: births[k], alive: randomAlive(births[k]), children: []}));
 		}
 		current = current.flatMap(person => person.children);
 	}

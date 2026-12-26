@@ -21,7 +21,7 @@ O herdeiro aparece em dourado, com ★, exatamente acima do pai ou da mãe, e os
 
 Marque "Exibir a lista de sucessão" para ver a ordem de todos os descendentes do ancestral.
 Primeiro vem o filho homem mais velho e toda a descendência dele, depois os outros filhos homens por idade, e por fim as filhas.
-A mesma regra vale dentro de cada família. A lista considera todos vivos, porque os dados não têm falecimento.
+A mesma regra vale dentro de cada família. Os falecidos não aparecem na lista, mas os descendentes mantêm o lugar deles.
 
 ## Sua família
 
@@ -33,6 +33,7 @@ No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
 	"surname": "Silva",
 	"sex": "M",
 	"birth": 1922,
+	"alive": false,
 	"children": [
 		{"name": "Maria", "surname": "Silva", "sex": "F", "birth": 1948},
 		{"name": "José", "surname": "Silva", "sex": "M", "birth": 1953, "children": []}
@@ -40,7 +41,8 @@ No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
 }
 ```
 
-Só `name` é obrigatório. `sex` pode ser `"M"` ou `"F"`, e `birth` é o ano de nascimento. O arquivo é lido no próprio navegador e não é enviado a lugar nenhum.
+Só `name` é obrigatório. `sex` pode ser `"M"` ou `"F"`, e `birth` é o ano de nascimento.
+Use `"alive": false` para os falecidos, que aparecem em cinza e com 💀. Sem esse campo, a pessoa conta como viva. O arquivo é lido no próprio navegador e não é enviado a lugar nenhum.
 
 ## Salvamento automático
 

@@ -1,6 +1,6 @@
 //Example family, shown when the page opens. The value has the same format as the JSON files.
 const FAMILY = {
-	"name": "Antônio", "surname": "Silva", "sex": "M", "birth": 1922,
+	"name": "Antônio", "surname": "Silva", "sex": "M", "birth": 1922, "alive": false,
 	"children": [
 		{
 			"name": "Maria", "surname": "Silva", "sex": "F", "birth": 1948,
@@ -17,7 +17,7 @@ const FAMILY = {
 		},
 		{"name": "José", "surname": "Silva", "sex": "M", "birth": 1953},
 		{
-			"name": "Paulo", "surname": "Silva", "sex": "M", "birth": 1950,
+			"name": "Paulo", "surname": "Silva", "sex": "M", "birth": 1950, "alive": false,
 			"children": [
 				{"name": "Carla", "surname": "Silva Rocha", "sex": "F", "birth": 1975},
 				{"name": "Pedro", "surname": "Silva Rocha", "sex": "M", "birth": 1977},

@@ -1,6 +1,6 @@
 //Data and positions of the tree. Nothing here draws or touches the page.
 
-//Check a family and return a clean copy: {name, surname, sex, birth, children}
+//Check a family and return a clean copy: {name, surname, sex, birth, alive, children}
 function parseFamily(person, path = 'raiz'){
 	if (person === null || typeof person !== 'object' || Array.isArray(person)) {
 		throw new Error(`${path}: a pessoa deve ser um objeto`);
@@ -20,6 +20,10 @@ function parseFamily(person, path = 'raiz'){
 	if (birth !== null && !Number.isInteger(birth)) {
 		throw new Error(`${path}: "birth" deve ser o ano, como 1950`);
 	}
+	let alive = person.alive ?? true;
+	if (typeof alive !== 'boolean') {
+		throw new Error(`${path}: "alive" deve ser true ou false`);
+	}
 	let children = person.children ?? [];
 	if (!Array.isArray(children)) {
 		throw new Error(`${path}: "children" deve ser uma lista`);
@@ -29,6 +33,7 @@ function parseFamily(person, path = 'raiz'){
 		surname: surname.trim(),
 		sex,
 		birth,
+		alive,
 		children: children.map((child, i) => parseFamily(child, `${path} > filho ${i+1}`))
 	};
 }
@@ -50,7 +55,7 @@ function findHeir(children){
 	return sortHeirs(children)[0];
 }
 
-//Everyone who can succeed a person, in order. All the descendants of
+//The line of succession of a person, in order, including the dead. All the descendants of
 //an heir come before the next brother or sister.
 function listSuccession(person){
 	return sortHeirs(person.children)
@@ -86,7 +91,7 @@ largest x of each generation, measured from the node of the subtree.
 
 function makeNode(person, children){
 	return {
-		name: person.name, surname: person.surname, birth: person.birth,
+		name: person.name, surname: person.surname, sex: person.sex, birth: person.birth, alive: person.alive,
 		x: 0, y: 0, heir: false, children
 	};
 }

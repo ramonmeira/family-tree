@@ -75,18 +75,31 @@ function center(node){
 	return {x: node.x*CELL.width, y: -node.y*CELL.height};
 }
 
+//The dead are gray. Their heirs still have the border of the line of heirs.
+function boxColors({alive, heir}){
+	let fill = heir ? '#ffc400' : '#00ff00';
+	let stroke = heir ? '#803300' : '#008000';
+	if (!alive) {
+		fill = '#b8b8b8';
+		if (!heir) stroke = '#666666';
+	}
+	return {fill, stroke};
+}
+
 function drawBox(parent, node){
 	let {x, y} = center(node);
+	let colors = boxColors(node);
 	let group = parent.group();
 	group.element('title').words(`${node.name} ${node.surname}`.trim()
 		+ (node.birth === null ? '' : `, ${node.birth}`)
+		+ (node.alive ? '' : `, ${node.sex === 'F' ? 'falecida' : 'falecido'}`)
 		+ (node.heir ? ' (linha de herança)' : ''));
 	group.rect(BOX.width, BOX.height).radius(10)
-		.fill(node.heir ? '#ffc400' : '#00ff00')
-		.stroke(node.heir ? {width: 3, color: '#803300'} : {width: 2, color: '#008000'})
+		.fill(colors.fill).stroke({width: node.heir ? 3 : 2, color: colors.stroke})
 		.center(x, y);
 
-	let lastLine = `${node.heir ? '★ ' : ''}${node.birth ?? ''}`.trim();
+	let lastLine = [node.heir ? '★' : '', node.birth ?? '', node.alive ? '' : '💀']
+		.filter(text => text !== '').join(' ');
 	let lines = [node.name, node.surname, lastLine].filter(text => text !== '');
 	lines.forEach((text, i) => {
 		group.plain(shorten(text)).fill('black').attr({

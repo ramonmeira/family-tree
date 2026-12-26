@@ -24,7 +24,9 @@ function showSuccession(family){
 	field('succession').hidden = !visible;
 	if (!visible) return;
 
-	let heirs = listSuccession(family);
+	//The dead leave the list, but their descendants keep the place
+	let line = listSuccession(family);
+	let heirs = line.filter(({person}) => person.alive);
 	field('succession-title').textContent = `Sucessão de ${fullName(family)}`;
 	field('succession-list').replaceChildren(...heirs.map(({person, parent}) => {
 		let item = document.createElement('li');
@@ -34,9 +36,13 @@ function showSuccession(family){
 		return item;
 	}));
 
-	let missing = countDescendants(family)-heirs.length;
+	let dead = line.length-heirs.length;
+	let missing = countDescendants(family)-line.length;
 	let notes = [];
 	if (heirs.length === 0) notes.push('Ninguém na linha de sucessão.');
+	if (dead > 0) {
+		notes.push(`${dead} ${dead === 1 ? 'pessoa falecida' : 'pessoas falecidas'} fora da lista. Os descendentes mantêm o lugar.`);
+	}
 	if (missing > 0) {
 		notes.push(`${missing} ${missing === 1 ? 'pessoa ficou' : 'pessoas ficaram'} fora da lista: sem o campo "sex" ou descendentes de quem não o tem.`);
 	}
