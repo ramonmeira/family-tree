@@ -44,9 +44,17 @@ No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
 Só `name` é obrigatório. `sex` pode ser `"M"` ou `"F"`, e `birth` é o ano de nascimento.
 Use `"alive": false` para os falecidos, que aparecem em cinza e com 💀. Sem esse campo, a pessoa conta como viva. O arquivo é lido no próprio navegador e não é enviado a lugar nenhum.
 
+## Baixar
+
+Os botões em "Baixar árvore" salvam a árvore que está na tela, inteira, qualquer que seja o zoom:
+
+- **JSON:** os dados da família. Pode ser aberto de novo em "Abrir arquivo JSON", inclusive em outro computador.
+- **PNG:** uma imagem comum. Árvores muito grandes são reduzidas para caber no limite dos navegadores.
+- **SVG:** uma imagem que não perde qualidade ao ampliar, boa para imprimir.
+
 ## Salvamento automático
 
 A última árvore gerada ou aberta fica salva neste navegador e volta quando a página é aberta de novo.
-Ela se perde se os dados do navegador forem limpos, então guarde o seu arquivo JSON.
+Ela se perde se os dados do navegador forem limpos, então baixe o JSON para guardar uma cópia.
 
 "Voltar ao exemplo" apaga a árvore salva e mostra a família de `js/family-data.js`.

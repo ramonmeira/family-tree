@@ -14,12 +14,12 @@ let background = tree.rect(0, 0).fill('#def262');
 let content = tree.group();
 let fitted; //View that shows the whole tree
 let view; //Current view
-drawBoard(canvas);
+drawBoard(canvas, BOARD.width, BOARD.height);
 
 //Draw the frame around the family tree
-function drawBoard(canvas){
-	let {width, height, margin: m} = BOARD;
-	let frame = canvas.group().css('pointer-events', 'none');
+function drawBoard(parent, width, height){
+	let m = BOARD.margin;
+	let frame = parent.group().css('pointer-events', 'none');
 	let line = (...points) => frame.line(...points).stroke({width: 2, color: 'black'});
 
 	line(2*m, m, width-2*m, m);

@@ -35,7 +35,8 @@
 		#menu {position: absolute; top: 12px; left: 16px; z-index: 1;}
 		#message {margin: 12px 0 0; overflow-wrap: anywhere;}
 		#message:empty {display: none;}
-		#heirs-warning:empty {display: none;}
+		button:disabled {opacity: 0.5; cursor: default;}
+		#download-message:empty, #heirs-warning:empty {display: none;}
 		#heirs-warning, #message.error {color: #a00000;}
 		#board {flex: 1; min-width: 0; min-height: 0;}
 		#board > svg {display: block; width: 100%; height: 100%;}
@@ -94,6 +95,15 @@
 			<button type="button" id="example" class="wide">Voltar ao exemplo</button>
 		</section>
 		<section>
+			<h2>Baixar árvore</h2>
+			<div class="row">
+				<button type="button" id="download-json">JSON</button>
+				<button type="button" id="download-png">PNG</button>
+				<button type="button" id="download-svg">SVG</button>
+			</div>
+			<p id="download-message" class="note" role="status"></p>
+		</section>
+		<section>
 			<h2>Visualização</h2>
 			<div class="row">
 				<button type="button" id="zoom-in" aria-label="Aproximar">+</button>
@@ -113,6 +123,7 @@
 	<script src="js/random-family.js"></script>
 	<script src="js/storage.js"></script>
 	<script src="js/svg.js"></script>
+	<script src="js/download.js"></script>
 	<script src="js/menu.js"></script>
 </body>
 </html>
