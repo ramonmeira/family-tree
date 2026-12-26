@@ -6,28 +6,79 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.0/dist/svg.min.js"></script>
 	<style>
+		* {box-sizing: border-box;}
+		[hidden] {display: none !important;}
 		html, body {margin: 0; height: 100%; overflow: hidden; background: #def262;}
-		body {display: flex; flex-direction: column; font-family: sans-serif;}
-		#toolbar {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px;}
-		#board {flex: 1; min-height: 0;}
+		body {display: flex; font-family: sans-serif; font-size: 15px;}
+		h2 {margin: 0 0 12px; font-size: 17px;}
+		button, input {font: inherit;}
+		button {padding: 6px 12px; border: 2px solid #803300; border-radius: 8px; background: white; color: #803300; cursor: pointer;}
+		button.main {width: 100%; background: #803300; color: white;}
+		#sidebar {flex: none; width: 260px; padding: 60px 16px 16px; overflow-y: auto; background: #f7fbd9; border-right: 2px solid #803300;}
+		#sidebar section + section {margin-top: 20px; padding-top: 20px; border-top: 1px solid #c9b79c;}
+		#sidebar label {display: block; margin-bottom: 12px;}
+		#sidebar input {display: block; width: 100%; margin-top: 4px; padding: 5px;}
+		.row {display: flex; gap: 8px;}
+		.row > * {flex: 1; min-width: 0;}
+		#menu {position: absolute; top: 12px; left: 16px; z-index: 1;}
+		#message {margin: 12px 0 0; overflow-wrap: anywhere;}
+		#message:empty {display: none;}
+		#message.error {color: #a00000;}
+		#board {flex: 1; min-width: 0; min-height: 0;}
 		#board > svg {display: block; width: 100%; height: 100%;}
 		#tree {cursor: grab; touch-action: none;}
 		#tree.dragging {cursor: grabbing;}
 		#tree text {user-select: none; -webkit-user-select: none;}
-		#message {color: #a00000;}
+		@media (max-width: 700px) {
+			body {flex-direction: column;}
+			#sidebar {width: 100%; max-height: 55%; border-right: 0; border-bottom: 2px solid #803300;}
+		}
 	</style>
 </head>
 <body>
-	<div id="toolbar">
-		<label>Abrir família (JSON): <input type="file" id="file" accept=".json,application/json"></label>
-		<button type="button" id="zoom-in" aria-label="Aproximar">+</button>
-		<button type="button" id="zoom-out" aria-label="Afastar">−</button>
-		<button type="button" id="fit">Ver tudo</button>
-		<span id="message" role="alert"></span>
-	</div>
+	<button type="button" id="menu" aria-expanded="true" aria-controls="sidebar">☰ Menu</button>
+	<aside id="sidebar">
+		<section>
+			<h2>Árvore aleatória</h2>
+			<form id="random">
+				<label>Gerações (com o ancestral)
+					<input type="number" id="generations" min="1" max="8" value="4" required>
+				</label>
+				<div class="row">
+					<label>Mín. de filhos
+						<input type="number" id="min-children" min="0" max="6" value="1" required>
+					</label>
+					<label>Máx. de filhos
+						<input type="number" id="max-children" min="1" max="6" value="3" required>
+					</label>
+				</div>
+				<label>Sobrenome (opcional)
+					<input type="text" id="surname" maxlength="40" placeholder="Sorteado">
+				</label>
+				<button type="submit" class="main">Gerar árvore</button>
+			</form>
+			<p id="message" role="status"></p>
+		</section>
+		<section>
+			<h2>Sua família</h2>
+			<label>Abrir arquivo JSON
+				<input type="file" id="file" accept=".json,application/json">
+			</label>
+		</section>
+		<section>
+			<h2>Visualização</h2>
+			<div class="row">
+				<button type="button" id="zoom-in" aria-label="Aproximar">+</button>
+				<button type="button" id="zoom-out" aria-label="Afastar">−</button>
+			</div>
+			<button type="button" id="fit" style="width: 100%; margin-top: 8px">Ver tudo</button>
+		</section>
+	</aside>
 	<div id="board"></div>
 	<script src="js/family-data.js"></script>
 	<script src="js/tree-structure.js"></script>
+	<script src="js/random-family.js"></script>
 	<script src="js/svg.js"></script>
+	<script src="js/menu.js"></script>
 </body>
 </html>

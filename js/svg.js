@@ -149,21 +149,4 @@ tree.node.addEventListener('wheel', event => {
 	if (event.deltaY !== 0) zoom(event.deltaY < 0 ? 1.15 : 1/1.15, treePoint(event));
 }, {passive: false});
 
-document.getElementById('zoom-in').addEventListener('click', () => zoom(1.3));
-document.getElementById('zoom-out').addEventListener('click', () => zoom(1/1.3));
-document.getElementById('fit').addEventListener('click', () => setView(fitted));
-
-document.getElementById('file').addEventListener('change', async event => {
-	let message = document.getElementById('message');
-	let file = event.target.files[0];
-	if (!file) return;
-	message.textContent = '';
-	try {
-		drawTree(parseFamily(JSON.parse(await file.text())));
-	} catch (error) {
-		message.textContent = `Não foi possível abrir ${file.name}: ${error.message}`;
-	}
-	event.target.value = ''; //Allows opening the same file again after editing it
-});
-
 drawTree(parseFamily(FAMILY));

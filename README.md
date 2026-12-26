@@ -5,9 +5,14 @@ An experiment using SVG.
 Abra o `index.html` no navegador (é preciso internet para carregar o SVG.js).
 Arraste para mover, use a roda do mouse ou os botões para o zoom.
 
+## Árvore aleatória
+
+No menu lateral, escolha o número de gerações, o mínimo e o máximo de filhos e, se quiser, o sobrenome.
+Cada clique em "Gerar árvore" sorteia uma família nova, com até 500 pessoas.
+
 ## Sua família
 
-Clique em "Abrir família (JSON)" e escolha um arquivo neste formato:
+No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:
 
 ```json
 {
