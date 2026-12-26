@@ -1,19 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>Family Tree</title>
-  <meta charset="utf-8">
-  <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.0/dist/svg.min.js"></script>
-  <style type="text/css">
-  	*{padding: 0px;}
-  	body{margin: 0px;}
-  </style>
+	<title>Family Tree</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.0/dist/svg.min.js"></script>
+	<style>
+		html, body {margin: 0; height: 100%; overflow: hidden; background: #def262;}
+		body {display: flex; flex-direction: column; font-family: sans-serif;}
+		#toolbar {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px;}
+		#board {flex: 1; min-height: 0;}
+		#board > svg {display: block; width: 100%; height: 100%;}
+		#tree {cursor: grab; touch-action: none;}
+		#tree.dragging {cursor: grabbing;}
+		#tree text {user-select: none; -webkit-user-select: none;}
+		#message {color: #a00000;}
+	</style>
 </head>
-<body onload="draw()">
-	<script type="text/javascript" src="js/tree-structure.js"></script>
-	<script type="text/javascript" src="js/svg.js"></script>
-	<script type="text/javascript" src="funcoes.js"></script>
-	<script type="text/javascript" src="elfo.js"></script>
-	<script type="text/javascript" src="arvore.js"></script>
+<body>
+	<div id="toolbar">
+		<label>Abrir família (JSON): <input type="file" id="file" accept=".json,application/json"></label>
+		<button type="button" id="zoom-in" aria-label="Aproximar">+</button>
+		<button type="button" id="zoom-out" aria-label="Afastar">−</button>
+		<button type="button" id="fit">Ver tudo</button>
+		<span id="message" role="alert"></span>
+	</div>
+	<div id="board"></div>
+	<script src="js/family-data.js"></script>
+	<script src="js/tree-structure.js"></script>
+	<script src="js/svg.js"></script>
 </body>
 </html>
