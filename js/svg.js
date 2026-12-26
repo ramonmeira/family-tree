@@ -8,18 +8,18 @@ const MAX_ZOOM_IN = 200; //Smallest visible width
 
 let canvas = SVG().addTo('#board').viewbox(0, 0, BOARD.width, BOARD.height);
 let tree = canvas.nested().id('tree')
-	.move(BOARD.margin+5, BOARD.margin+5)
-	.size(BOARD.width-2*BOARD.margin-10, BOARD.height-2*BOARD.margin-10);
+	.move(BOARD.margin+5, BOARD.margin+5);
 let background = tree.rect(0, 0).fill('#def262');
 let content = tree.group();
 let fitted; //View that shows the whole tree
 let view; //Current view
-drawBoard(canvas);
+drawBoard(canvas, BOARD.width, BOARD.height);
+let legend = drawLegend(canvas, BOARD.width/2, BOARD.height-BOARD.margin-22, 1.3);
 
 //Draw the frame around the family tree
-function drawBoard(canvas){
-	let {width, height, margin: m} = BOARD;
-	let frame = canvas.group().css('pointer-events', 'none');
+function drawBoard(parent, width, height){
+	let m = BOARD.margin;
+	let frame = parent.group().css('pointer-events', 'none');
 	let line = (...points) => frame.line(...points).stroke({width: 2, color: 'black'});
 
 	line(2*m, m, width-2*m, m);
@@ -36,9 +36,28 @@ function drawBoard(canvas){
 	}
 }
 
+//Explains the highlight of the heirs. The point is the center of the legend.
+function drawLegend(parent, x, y, scale){
+	let group = parent.group().attr('transform', `translate(${x} ${y}) scale(${scale})`);
+	group.rect(480, 20).radius(8).center(0, 0).fill('#ffc400').stroke({width: 2, color: '#803300'});
+	group.plain('★ Filho homem mais velho de cada família ou, sem filhos homens, a filha mais velha.')
+		.fill('black').attr({
+			x: 0, y: 0, 'font-size': 11, 'font-family': 'sans-serif',
+			'text-anchor': 'middle', 'dominant-baseline': 'central'
+		});
+	return group;
+}
+
+//The tree uses the space inside the frame, except for the legend
+function showLegend(visible){
+	visible ? legend.show() : legend.hide();
+	tree.size(BOARD.width-2*BOARD.margin-10, BOARD.height-2*BOARD.margin-10-(visible ? 38 : 0));
+}
+
 //With heirs, the heir of each family is centered and highlighted
 function drawTree(family, heirs = false){
 	let {nodes, columns, generations} = layoutTree(family, heirs);
+	showLegend(heirs);
 	content.clear();
 	let branches = content.group();
 	let boxes = content.group();

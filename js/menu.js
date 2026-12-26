@@ -1,4 +1,4 @@
-//Side menu: random trees, files, saving, zoom, and showing or hiding the menu itself
+//Side menu: random trees, files, saving, downloads, zoom, and showing or hiding the menu itself
 const field = id => document.getElementById(id);
 let currentFamily;
 
@@ -58,7 +58,6 @@ function showFamily(family){
 	showSuccession(family);
 
 	let unknown = heirs ? countWithoutSex(family) : 0;
-	field('heirs-legend').hidden = !heirs;
 	field('heirs-warning').textContent = unknown === 0 ? ''
 		: `Sem o campo "sex" no arquivo: ${unknown} ${unknown === 1 ? 'pessoa, que não entra' : 'pessoas, que não entram'} na escolha.`;
 }
@@ -119,6 +118,32 @@ field('heirs').addEventListener('change', () => {
 field('show-succession').addEventListener('change', () => {
 	saveOption('succession', field('show-succession').checked);
 	showSuccession(currentFamily); //Keeps the zoom, because the tree does not change
+});
+
+field('download-json').addEventListener('click', () => {
+	field('download-message').textContent = '';
+	saveFile(new Blob([familyToJson(currentFamily)], {type: 'application/json'}), `${fileName(currentFamily)}.json`);
+});
+
+field('download-svg').addEventListener('click', () => {
+	field('download-message').textContent = '';
+	saveFile(svgBlob(treeToSvg().text), `${fileName(currentFamily)}.svg`);
+});
+
+field('download-png').addEventListener('click', async () => {
+	let name = `${fileName(currentFamily)}.png`; //The tree may change while the image is made
+	field('download-message').textContent = '';
+	field('download-png').disabled = true;
+	try {
+		let {blob, scale} = await treeToPng();
+		saveFile(blob, name);
+		if (scale < 1) {
+			field('download-message').textContent = 'A árvore é muito grande, então o PNG foi reduzido. Para ler todos os nomes, prefira o SVG.';
+		}
+	} catch (error) {
+		field('download-message').textContent = `Não foi possível criar o PNG: ${error.message}. Tente o SVG.`;
+	}
+	field('download-png').disabled = false;
 });
 
 field('zoom-in').addEventListener('click', () => zoom(1.3));
