@@ -33,14 +33,28 @@ function parseFamily(person, path = 'raiz'){
 	};
 }
 
+//Brothers and sisters in the order they inherit: sons from the oldest, then daughters.
+//People without a known sex are left out.
+function sortHeirs(children){
+	return ['M', 'F'].flatMap(sex => {
+		let group = children.filter(child => child.sex === sex);
+		//Ages can only be compared if all are known. Otherwise the order of the list counts.
+		if (group.some(child => child.birth === null)) return group;
+		return group.sort((a, b) => a.birth-b.birth);
+	});
+}
+
 //The heir is the oldest son or, without sons, the oldest daughter.
 //Returns undefined when nobody has a known sex.
 function findHeir(children){
-	let sons = children.filter(child => child.sex === 'M');
-	let candidates = sons.length > 0 ? sons : children.filter(child => child.sex === 'F');
-	//Ages can only be compared if all are known. Otherwise the order of the list counts.
-	if (candidates.some(child => child.birth === null)) return candidates[0];
-	return candidates.toSorted((a, b) => a.birth-b.birth)[0];
+	return sortHeirs(children)[0];
+}
+
+//Everyone who can succeed a person, in order. All the descendants of
+//an heir come before the next brother or sister.
+function listSuccession(person){
+	return sortHeirs(person.children)
+		.flatMap(child => [{person: child, parent: person}, ...listSuccession(child)]);
 }
 
 //Position everyone on a grid: y is the generation, x is the column, starting at 0.

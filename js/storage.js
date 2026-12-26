@@ -1,6 +1,5 @@
-//Keeps the last family and the heirs option in this browser. Nothing is sent anywhere.
+//Keeps the last family and the options of the menu in this browser. Nothing is sent anywhere.
 const STORAGE_KEY = 'family-tree:family';
-const HEIRS_KEY = 'family-tree:heirs';
 
 //Returns false when the browser does not allow saving or has no space left
 function saveFamily(family){
@@ -31,17 +30,17 @@ function forgetFamily(){
 	}
 }
 
-function saveHeirsOption(checked){
+function saveOption(name, checked){
 	try {
-		localStorage.setItem(HEIRS_KEY, checked ? '1' : '0');
+		localStorage.setItem(`family-tree:${name}`, checked ? '1' : '0');
 	} catch {
 		//Not worth a warning: only the option is lost
 	}
 }
 
-function loadHeirsOption(){
+function loadOption(name){
 	try {
-		return localStorage.getItem(HEIRS_KEY) === '1';
+		return localStorage.getItem(`family-tree:${name}`) === '1';
 	} catch {
 		return false;
 	}

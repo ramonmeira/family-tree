@@ -19,6 +19,10 @@ O herdeiro aparece em dourado, com ★, exatamente acima do pai ou da mãe, e os
 - O mais velho é definido pelo ano de nascimento. Se faltar o ano de algum candidato, vale a ordem da lista.
 - Quem não tem o campo `sex` não entra na escolha.
 
+Marque "Exibir a lista de sucessão" para ver a ordem de todos os descendentes do ancestral.
+Primeiro vem o filho homem mais velho e toda a descendência dele, depois os outros filhos homens por idade, e por fim as filhas.
+A mesma regra vale dentro de cada família. A lista considera todos vivos, porque os dados não têm falecimento.
+
 ## Sua família
 
 No menu lateral, use "Abrir arquivo JSON" e escolha um arquivo neste formato:

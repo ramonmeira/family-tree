@@ -11,11 +11,45 @@ function countWithoutSex(person){
 	return person.children.reduce((total, child) => total+(child.sex === null ? 1 : 0)+countWithoutSex(child), 0);
 }
 
+function countDescendants(person){
+	return person.children.reduce((total, child) => total+1+countDescendants(child), 0);
+}
+
+function fullName(person){
+	return `${person.name} ${person.surname}`.trim();
+}
+
+function showSuccession(family){
+	let visible = field('show-succession').checked;
+	field('succession').hidden = !visible;
+	if (!visible) return;
+
+	let heirs = listSuccession(family);
+	field('succession-title').textContent = `Sucessão de ${fullName(family)}`;
+	field('succession-list').replaceChildren(...heirs.map(({person, parent}) => {
+		let item = document.createElement('li');
+		let details = document.createElement('small');
+		details.textContent = `${person.sex === 'M' ? 'filho' : 'filha'} de ${fullName(parent)}`;
+		item.append(fullName(person) + (person.birth === null ? '' : `, ${person.birth}`), details);
+		return item;
+	}));
+
+	let missing = countDescendants(family)-heirs.length;
+	let notes = [];
+	if (heirs.length === 0) notes.push('Ninguém na linha de sucessão.');
+	if (missing > 0) {
+		notes.push(`${missing} ${missing === 1 ? 'pessoa ficou' : 'pessoas ficaram'} fora da lista: sem o campo "sex" ou descendentes de quem não o tem.`);
+	}
+	field('succession-note').textContent = notes.join(' ');
+}
+
 //Draw a family with the options of the menu
 function showFamily(family){
 	currentFamily = family;
 	let heirs = field('heirs').checked;
 	drawTree(family, heirs);
+
+	showSuccession(family);
 
 	let unknown = heirs ? countWithoutSex(family) : 0;
 	field('heirs-legend').hidden = !heirs;
@@ -72,15 +106,21 @@ field('example').addEventListener('click', () => {
 });
 
 field('heirs').addEventListener('change', () => {
-	saveHeirsOption(field('heirs').checked);
+	saveOption('heirs', field('heirs').checked);
 	showFamily(currentFamily);
+});
+
+field('show-succession').addEventListener('change', () => {
+	saveOption('succession', field('show-succession').checked);
+	showSuccession(currentFamily); //Keeps the zoom, because the tree does not change
 });
 
 field('zoom-in').addEventListener('click', () => zoom(1.3));
 field('zoom-out').addEventListener('click', () => zoom(1/1.3));
 field('fit').addEventListener('click', () => setView(fitted));
 
-field('heirs').checked = loadHeirsOption();
+field('heirs').checked = loadOption('heirs');
+field('show-succession').checked = loadOption('succession');
 
 //Start with the saved family, or with the example on the first visit
 try {

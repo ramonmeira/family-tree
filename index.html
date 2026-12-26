@@ -22,9 +22,16 @@
 		.row {display: flex; gap: 8px;}
 		.row > * {flex: 1; min-width: 0;}
 		#sidebar .check {display: flex; gap: 8px; align-items: flex-start; margin: 0;}
+		#sidebar .note + .check {margin-top: 12px;}
 		#sidebar .check input {flex: none; width: 18px; height: 18px; margin: 1px 0 0;}
 		.note {margin: 10px 0 0; font-size: 13px;}
 		.heir {padding: 0 4px; border: 2px solid #803300; border-radius: 5px; background: #ffc400;}
+		#succession {flex: none; width: 260px; padding: 16px; overflow-y: auto; background: #f7fbd9; border-left: 2px solid #803300;}
+		#succession ol {margin: 0; padding-left: 36px;}
+		#succession li {margin-bottom: 8px; overflow-wrap: anywhere;}
+		#succession small {display: block; color: #5c4a35;}
+		#succession-note {margin: 0 0 12px; font-size: 13px; color: #a00000;}
+		#succession-note:empty {display: none;}
 		#menu {position: absolute; top: 12px; left: 16px; z-index: 1;}
 		#message {margin: 12px 0 0; overflow-wrap: anywhere;}
 		#message:empty {display: none;}
@@ -37,7 +44,8 @@
 		#tree text {user-select: none; -webkit-user-select: none;}
 		@media (max-width: 700px) {
 			body {flex-direction: column;}
-			#sidebar {width: 100%; max-height: 55%; border-right: 0; border-bottom: 2px solid #803300;}
+			#sidebar {width: 100%; max-height: 45%; border-right: 0; border-bottom: 2px solid #803300;}
+			#succession {width: 100%; max-height: 25%; border-left: 0; border-top: 2px solid #803300;}
 		}
 	</style>
 </head>
@@ -73,6 +81,10 @@
 			</label>
 			<p id="heirs-legend" class="note" hidden><span class="heir">★</span> Filho homem mais velho de cada família ou, sem filhos homens, a filha mais velha.</p>
 			<p id="heirs-warning" class="note" role="status"></p>
+			<label class="check">
+				<input type="checkbox" id="show-succession" autocomplete="off">
+				<span>Exibir a lista de sucessão</span>
+			</label>
 		</section>
 		<section>
 			<h2>Sua família</h2>
@@ -91,6 +103,11 @@
 		</section>
 	</aside>
 	<div id="board"></div>
+	<aside id="succession" aria-labelledby="succession-title" hidden>
+		<h2 id="succession-title"></h2>
+		<p id="succession-note"></p>
+		<ol id="succession-list"></ol>
+	</aside>
 	<script src="js/family-data.js"></script>
 	<script src="js/tree-structure.js"></script>
 	<script src="js/random-family.js"></script>
