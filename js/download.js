@@ -33,6 +33,8 @@ function treeToSvg(){
 	copy.setAttribute('transform', `translate(${border-fitted.x} ${border-fitted.y})`);
 	picture.node.append(copy);
 	drawBoard(picture, width, height);
+	//It fits in the empty space between the tree and the frame
+	if (legend.visible()) drawLegend(picture, width/2, height-BOARD.margin-23, 1);
 
 	//Private notes of SVG.js, which would make the file invalid
 	for (let node of [picture.node, ...picture.node.querySelectorAll('*')]) {

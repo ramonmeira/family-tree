@@ -12,8 +12,9 @@ Cada clique em "Gerar árvore" sorteia uma família nova, com até 500 pessoas.
 
 ## Hereditariedade
 
-Marque "Árvore genealógica com destaque para o filho homem mais velho" para ver a linha de herança de cada família.
+Marque "Destacar primogênitos" para ver a linha de herança de cada família.
 O herdeiro aparece em dourado, com ★, exatamente acima do pai ou da mãe, e os irmãos se dividem entre os dois lados.
+Uma legenda abaixo da árvore explica o destaque.
 
 - Sem filhos homens, a filha mais velha ocupa o lugar.
 - O mais velho é definido pelo ano de nascimento. Se faltar o ano de algum candidato, vale a ordem da lista.

@@ -58,7 +58,6 @@ function showFamily(family){
 	showSuccession(family);
 
 	let unknown = heirs ? countWithoutSex(family) : 0;
-	field('heirs-legend').hidden = !heirs;
 	field('heirs-warning').textContent = unknown === 0 ? ''
 		: `Sem o campo "sex" no arquivo: ${unknown} ${unknown === 1 ? 'pessoa, que não entra' : 'pessoas, que não entram'} na escolha.`;
 }
